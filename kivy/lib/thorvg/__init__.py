@@ -38,18 +38,27 @@ typefaces.
     need. Users should not rely on the exact shape of this API.
 """
 
-from kivy.lib.thorvg._thorvg import (  # noqa: F401
-    Result,
-    Paint,
-    Picture,
-    SwCanvas,
-    Accessor,
-    LottieAnimation,
-    engine_version,
-    font_load,
-    font_load_data,
-    DEFAULT_FONT_NAME,
-)
+try:
+    from kivy.lib.thorvg._thorvg import (  # noqa: F401
+        Result,
+        Paint,
+        Picture,
+        SwCanvas,
+        Accessor,
+        LottieAnimation,
+        engine_version,
+        font_load,
+        font_load_data,
+        DEFAULT_FONT_NAME,
+    )
+except ImportError as exc:
+    # Leave ``name`` unset: Python 3.15+'s traceback formatter re-imports
+    # the parent package when a ModuleNotFoundError names a submodule, which
+    # would re-execute this module and fail while formatting the traceback.
+    raise ModuleNotFoundError(
+        'kivy.lib.thorvg is not available because the compiled _thorvg '
+        'extension could not be imported: {}'.format(exc)
+    ) from None
 
 __all__ = (
     'Result',
