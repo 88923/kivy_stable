@@ -6,6 +6,10 @@ env:
   GST_REGISTRY: '~/registry.bin'
   KIVY_GL_BACKEND: 'angle_sdl3'
   KIVY_SPLIT_EXAMPLES: 1
+  PIP_FIND_LINKS: >
+    https://github.com/88923/kivy_stable/releases/download/python-3.15-deps/kivy_deps_angle-0.5.0-cp315-cp315-win_amd64.whl
+    https://github.com/88923/kivy_stable/releases/download/python-3.15-deps/kivy_deps_sdl3-0.1.0-cp315-cp315-win_amd64.whl
+    https://github.com/88923/kivy_stable/releases/download/python-3.15-deps/kivy_deps_sdl3_dev-0.1.0-cp315-cp315-win_amd64.whl
   # Runners have no sound device; SDL3 plays to the dummy driver in real
   # time, so the sdl3 audio behavior tests run.
   SDL_AUDIO_DRIVER: dummy
