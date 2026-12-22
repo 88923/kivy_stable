@@ -23,7 +23,9 @@ def update_record(files: dict[str, bytes], record_name: str) -> None:
         if name == record_name:
             rows.append(f"{name},,\n")
             continue
-        digest = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode()
+        digest = base64.urlsafe_b64encode(
+            hashlib.sha256(data).digest()
+        ).rstrip(b"=").decode()
         rows.append(f"{name},sha256={digest},{len(data)}\n")
     files[record_name] = "".join(rows).encode()
 

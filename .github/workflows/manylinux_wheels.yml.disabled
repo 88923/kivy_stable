@@ -164,7 +164,7 @@ jobs:
     - name: Install Kivy
       run: |
         source .ci/ubuntu_ci.sh
-        install_kivy_wheel dev
+        install_kivy_wheel base,dev
     - uses: actions/download-artifact@v8
       with:
         name: linux_examples_wheel
