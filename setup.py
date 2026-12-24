@@ -877,7 +877,10 @@ def determine_thorvg_flags():
       ``tools/build_thorvg.sh``. Kivy's Windows wheel pipeline does not
       run a wheel-repair step, so dynamic linking would force a separate
       ``kivy_deps.thorvg`` package - out of scope for this PR.
-    * **Android** - static: ``libthorvg.a`` produced by
+    * **Android** - when ``KIVY_THORVG_INCLUDE_DIR`` /
+      ``KIVY_THORVG_LIB_DIR`` are set (as python-for-android's ``kivy``
+      recipe does for its shared ``libthorvg-1.so``), link dynamically
+      against that library. Otherwise, static: ``libthorvg.a`` produced by
       ``tools/build_thorvg.sh`` (``THORVG_ANDROID=<abi>``) directly - not
       a python-for-android recipe. Same no-wheel-repair-step rationale as
       Windows (see ``[tool.cibuildwheel.android]`` in ``pyproject.toml``);
@@ -953,8 +956,24 @@ def determine_thorvg_flags():
             }
 
     if platform == 'android':
-        # Built by tools/build_thorvg.sh (THORVG_ANDROID=<abi>) into
-        # dist/libs/<abi>/libthorvg.a - a static archive, not a
+        # python-for-android's ``libthorvg`` recipe provides a shared
+        # ``libthorvg-1.so`` and passes its locations through these env
+        # vars. Use them when present: they work for every ABI p4a builds
+        # and are the expected layout for a Kivy 3 cross-build.
+        android_include = environ.get('KIVY_THORVG_INCLUDE_DIR')
+        android_lib = environ.get('KIVY_THORVG_LIB_DIR')
+        if android_include or android_lib:
+            return {
+                'include_dirs': [android_include] if android_include else [],
+                'library_dirs': [android_lib] if android_lib else [],
+                'libraries': ['thorvg-1'],
+                'extra_compile_args': [],
+                'extra_link_args': [],
+                'define_macros': [],
+            }
+
+        # Otherwise, built by tools/build_thorvg.sh (THORVG_ANDROID=<abi>)
+        # into dist/libs/<abi>/libthorvg.a - a static archive, not a
         # python-for-android recipe (mirrors the iOS xcframework approach:
         # ThorVG is part of Kivy's own wheel build, not a separate mobile
         # dependency). See the ``ThorVG`` entry added to
