@@ -3,9 +3,9 @@
 Kivy Stable is a fork of [Kivy](https://github.com/kivy/kivy) focused on
 keeping the stable Kivy codebase usable with newer Python releases.
 
-The current branch adds Python 3.15 support while retaining support for
-Python 3.11 through 3.14. It also includes the Windows dependency-wheel
-handling needed to build and install Kivy on Python 3.15.
+This fork adds Python 3.15 support while retaining support for Python 3.11
+through 3.14. It also includes the Windows dependency-wheel handling needed
+to build and install Kivy on Python 3.15.
 
 This repository is not an official Kivy release. For upstream development,
 documentation, and community support, use the
@@ -13,7 +13,7 @@ documentation, and community support, use the
 
 ## Requirements
 
-- Python 3.11 or newer
+- Python 3.11 through 3.15
 - A supported compiler and platform development tools
 - Platform dependencies required by Kivy
 
